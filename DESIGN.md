@@ -124,3 +124,8 @@ Note: if the game is public, use made-up can designs rather than real beer logos
 
 ## v0.6 changes
 - Victory video also ALWAYS plays for any score of 1000+ (`alwaysVictoryScore`), even if it isn't a new best.
+
+## v0.7 changes
+- Dropper voice lines: Kehsaki / Stupid / Yah / You know why rotate in order on every throw (`sounds/throw_*.mp3`). She won't talk over herself unless `throwOverlap: true`.
+- Net guy says "Oosh" (`sounds/hit_oosh.mp3`) whenever junk hits the net.
+- Clips trimmed of leading silence and volume-matched.

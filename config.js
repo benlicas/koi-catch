@@ -94,11 +94,17 @@ const CONFIG = {
 
   // --- Sounds --- (mp3 or m4a work everywhere incl. iPhone)
   sounds: {
-    junk: [                // YOUR clips — one plays at random when junk is caught
-      'sounds/junk1.mp3',
-      'sounds/junk2.mp3',
-      'sounds/junk3.mp3',
+    // Dropper's voice: one of these plays every time she throws, in order (rotates).
+    throw: [
+      'sounds/throw_kehsaki.mp3',
+      'sounds/throw_stupid.mp3',
+      'sounds/throw_yah.mp3',
+      'sounds/throw_youknowwhy.mp3',
     ],
+    // false = if she's still talking, the next throw stays quiet (no pile-up of voices
+    // during fast throws / frenzies). true = every throw talks, even over the last one.
+    throwOverlap: false,
+    hit: 'sounds/hit_oosh.mp3',   // net guy gets hit by junk
     koi: 'sounds/splash.mp3',
     rare: 'sounds/rare.mp3',
     dropper: 'sounds/dropper.mp3',

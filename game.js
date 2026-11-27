@@ -67,12 +67,14 @@
     return s;
   }
   const SND = {
-    junk: C.sounds.junk.map(loadSound),
+    throw: (C.sounds.throw || []).map(loadSound),
+    hit: loadSound(C.sounds.hit),
     koi: loadSound(C.sounds.koi),
     rare: loadSound(C.sounds.rare),
     dropper: loadSound(C.sounds.dropper),
     gameOver: loadSound(C.sounds.gameOver),
   };
+  let throwIdx = 0, throwBusyUntil = 0;
   function unlockAudio() { if (actx && actx.state === 'suspended') actx.resume(); }
   function playBuf(s) {
     if (!actx || !s || !s.buf) return false;
@@ -98,10 +100,16 @@
   const sfx = {
     koi() { if (!playBuf(SND.koi)) beep(600, 0.12, 'sine', 500); },
     rare() { if (!playBuf(SND.rare)) { beep(660, 0.1); beep(880, 0.1, 'sine', 0, 0.09); beep(1320, 0.22, 'sine', 0, 0.18); } },
-    junk() {
-      const ready = SND.junk.filter(s => s.buf);
-      if (ready.length) playBuf(ready[randInt(0, ready.length - 1)]);
-      else beep(160, 0.35, 'square', -90);
+    junk() { if (!playBuf(SND.hit)) beep(160, 0.35, 'square', -90); }, // net guy gets hit
+    throw() {
+      // rotate through her lines in order; by default don't talk over herself
+      if (!actx || !SND.throw.length) return;
+      if (!C.sounds.throwOverlap && actx.currentTime < throwBusyUntil) return;
+      for (let tries = 0; tries < SND.throw.length; tries++) {
+        const s = SND.throw[throwIdx];
+        throwIdx = (throwIdx + 1) % SND.throw.length;
+        if (s.buf) { playBuf(s); throwBusyUntil = actx.currentTime + s.buf.duration; return; }
+      }
     },
     dropper() { if (!playBuf(SND.dropper)) beep(380, 0.3, 'sawtooth', 260); },
     miss() { beep(220, 0.15, 'triangle', -80); },
@@ -369,6 +377,7 @@
     const tReach = (GROUND_Y - sy) / it.vy;
     it.vx = clamp((aimX - D.x) / tReach, -260, 260);
     D.pose = 'throw'; D.poseTimer = 0.3;
+    sfx.throw();
   }
   function updateDropper(dt, d) {
     const D = dropper, F = D.frenzy;
