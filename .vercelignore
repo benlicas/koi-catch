@@ -1,0 +1,6 @@
+# Files that are for development only (not needed on the live site)
+serve.py
+start.bat
+DESIGN.md
+ASSETS.md
+README.md
