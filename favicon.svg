@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#2a8fbd"/>
+  <circle cx="32" cy="32" r="29" fill="#3aa6d0" opacity=".55"/>
+  <g transform="rotate(-40 32 32)">
+    <!-- tail -->
+    <path d="M17 32 C10 28 6 21 2 17 C5 26 5 38 2 47 C6 43 10 36 17 32Z" fill="#fff4ea"/>
+    <!-- pectoral fins -->
+    <path d="M40 25 C37 19 32 16 28 15 C30 20 33 24 38 27Z" fill="#fff4ea"/>
+    <path d="M40 39 C37 45 32 48 28 49 C30 44 33 40 38 37Z" fill="#fff4ea"/>
+    <!-- body -->
+    <path d="M14 32 C20 25 30 23 42 23 C50 23 57 27 59 32 C57 37 50 41 42 41 C30 41 20 39 14 32Z" fill="#fff8f0"/>
+    <!-- red patches -->
+    <path d="M25 27 C29 24 34 25 35 29 C36 33 31 36 27 35 C23 33 22 29 25 27Z" fill="#e8321a"/>
+    <path d="M42 24.5 C48 23.5 54 26 56 30 C53 29 50 33 46 36 C43 38 40 36 39 32 C38 28 39 25 42 24.5Z" fill="#e8321a"/>
+    <!-- eye -->
+    <circle cx="53" cy="29" r="1.6" fill="#1a1a1a"/>
+    <circle cx="53" cy="35" r="1.6" fill="#1a1a1a"/>
+  </g>
+</svg>
